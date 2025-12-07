@@ -1,6 +1,13 @@
+"use client";
+
 import { site } from "@/lib/site";
 
 export default function ContactPage() {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    alert("Thanks! Your request was submitted. (Demo form)");
+  };
+
   return (
     <section className="mx-auto max-w-6xl px-4 py-16">
       <h1 className="text-3xl md:text-4xl font-semibold tracking-tight">
@@ -13,7 +20,7 @@ export default function ContactPage() {
       <div className="mt-8 grid gap-8 md:grid-cols-2">
         <form
           className="rounded-3xl border border-white/10 bg-black p-6 space-y-4"
-          onSubmit={(e) => e.preventDefault()}
+          onSubmit={handleSubmit}
         >
           <div>
             <label className="text-sm text-white/80">Name</label>
